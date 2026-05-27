@@ -1,0 +1,38 @@
+# Floor Review ID Index
+
+- `S-01`: Gebäudehülle / aktueller Messrahmen - B=481.8, H=1077.6
+- `R-01`: Diele - x=17.5, y=0, B=226, H/L=210.2
+- `R-02`: Küche Kern - x=252.3, y=0, B=229.5, H/L=218
+- `R-03`: Abstellraum inkl. Türsegment - x=17.5, y=219, B=125.5, H/L=180
+- `R-04`: Treppe - x=17.5, y=407.8, B=125.5, H/L=370.8
+- `R-05`: Küche-Disposition - x=232.5, y=218, B=249.3, H/L=200
+- `R-06`: Laufweg - x=143, y=218, B=89.5, H/L=200
+- `R-07`: Wohnzone unten - x=17.5, y=782.6, B=464.3, H/L=295
+- `W-01`: Innenwand Diele/Küche - B=8,8, H=219,0
+- `K-01`: Küchenoberkante Wand - x=252.3, Breite=54.5
+- `K-02`: Küchenoberkante Fenster - x=306.8, Breite=72.8; BRH=115 cm
+- `K-03`: Küchenoberkante Wand - x=379.6, Breite=27.5
+- `K-04`: Küchenoberkante Fenster - x=407.1, Breite=74.2; BRH=115 cm
+- `V-01`: Linke vertikale Messkette: Diele - von y=0 bis y=210.2, Länge=210.2
+- `V-02`: Linke vertikale Messkette: Innenwand - von y=210.2 bis y=219, Länge=8.8
+- `V-03`: Linke vertikale Messkette: Abstellraum - von y=219 bis y=319, Länge=100
+- `V-04`: Linke vertikale Messkette: Abstellraumtuer - von y=319 bis y=399, Länge=80
+- `V-05`: Linke vertikale Messkette: Innenwand - von y=399 bis y=407.8, Länge=8.8
+- `V-06`: Linke vertikale Messkette: Treppe nach unten - von y=407.8 bis y=495.8, Länge=88
+- `V-07`: Linke vertikale Messkette: 1. Pfosten - von y=495.8 bis y=499.8, Länge=4
+- `V-08`: Linke vertikale Messkette: Bruestung - von y=499.8 bis y=685.8, Länge=186
+- `V-09`: Linke vertikale Messkette: 2. Pfosten - von y=685.8 bis y=689.8, Länge=4
+- `V-10`: Linke vertikale Messkette: Treppe nach oben - von y=689.8 bis y=773.8, Länge=84
+- `V-11`: Linke vertikale Messkette: Innenwand - von y=773.8 bis y=782.6, Länge=8.8
+- `V-12`: Linke vertikale Messkette: Kamin - von y=782.6 bis y=823.6, Länge=41
+- `V-13`: Linke vertikale Messkette: Fernseherbereich bis Fensterfront - von y=823.6 bis y=1077.6, Länge=254
+- `H-01`: Obere linke Horizontalkette: Diele - von x=17.5 bis x=142.5, Breite=125
+- `H-02`: Obere linke Horizontalkette: Diele/Tuer - von x=142.5 bis x=243.5, Breite=101
+- `H-03`: Obere linke Horizontalkette: Innenwand - von x=243.5 bis x=252.3, Breite=8.8
+- `E-01`: Kamin - x=17.5, y=782.6, B=39, T=41; 254 cm bis Fensterfront
+- `O-01`: Fensterfront / Gartenseite - von x=17,5 bis x=481,8; Breite=464,3
+- `D-01`: Haustür - Breite 100 cm
+- `D-02`: Tür Abstellraum Richtung Laufweg - Breite 73 cm; kreuzt den Laufweg
+- `D-03`: Tür Diele - zwischen W-01 und Abstellkammer; Breite 88 cm
+- `I-01`: Abluft Küchenwand links oben - Durchmesser 15 cm
+- `I-02`: Wasser/Abfluss Küchenwand rechts oben - Position nach Nutzerangabe

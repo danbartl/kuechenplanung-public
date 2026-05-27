@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kuechenplanung EG Pruefplan</title>
+    <style>
+      body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; background: #111827; }
+      .toolbar { position: fixed; z-index: 3; top: 12px; left: 12px; display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,.94); border: 1px solid #cbd5e1; padding: 8px; }
+      button, a { height: 32px; border: 1px solid #111827; background: white; color: #111827; cursor: pointer; padding: 0 10px; text-decoration: none; display: inline-flex; align-items: center; }
+      .hint { font-size: 12px; color: #334155; margin-left: 4px; }
+      #viewport { width: 100vw; height: 100vh; overflow: hidden; cursor: grab; }
+      #viewport.dragging { cursor: grabbing; }
+      #canvas { transform-origin: 0 0; will-change: transform; }
+      img { display: block; user-select: none; -webkit-user-drag: none; }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button id="zoomIn">+</button>
+      <button id="zoomOut">-</button>
+      <button id="reset">Reset</button>
+      <span id="zoomLabel">100%</span>
+      <a href="floor_review_id_index.md" target="_blank" rel="noreferrer">ID-Index</a>
+      <span class="hint">Mausrad zoomt, Ziehen verschiebt. IDs im Bild nennen.</span>
+    </div>
+    <div id="viewport">
+      <div id="canvas"><img src="assets/floor_review_map.svg" alt="EG Pruefplan mit IDs" /></div>
+    </div>
+    <script>
+      const viewport = document.getElementById('viewport');
+      const canvas = document.getElementById('canvas');
+      const zoomLabel = document.getElementById('zoomLabel');
+      let scale = 1, tx = 0, ty = 0, drag = false, sx = 0, sy = 0;
+      function apply() {
+        canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+        zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+      }
+      function zoomAt(delta, x, y) {
+        const old = scale;
+        scale = Math.min(8, Math.max(0.25, scale * delta));
+        tx = x - (x - tx) * (scale / old);
+        ty = y - (y - ty) * (scale / old);
+        apply();
+      }
+      viewport.addEventListener('wheel', e => {
+        e.preventDefault();
+        zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY);
+      }, { passive: false });
+      viewport.addEventListener('pointerdown', e => {
+        drag = true; sx = e.clientX - tx; sy = e.clientY - ty; viewport.classList.add('dragging');
+      });
+      viewport.addEventListener('pointermove', e => {
+        if (!drag) return;
+        tx = e.clientX - sx; ty = e.clientY - sy; apply();
+      });
+      window.addEventListener('pointerup', () => { drag = false; viewport.classList.remove('dragging'); });
+      document.getElementById('zoomIn').onclick = () => zoomAt(1.2, innerWidth / 2, innerHeight / 2);
+      document.getElementById('zoomOut').onclick = () => zoomAt(0.83, innerWidth / 2, innerHeight / 2);
+      document.getElementById('reset').onclick = () => { scale = 1; tx = 0; ty = 0; apply(); };
+      apply();
+    </script>
+  </body>
+</html>
